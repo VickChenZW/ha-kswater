@@ -1,0 +1,46 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "昆山水费",
+        "description": "填写你自己的昆山水费营业厅请求头 user-wxopenid 的值。",
+        "data": {
+          "openid": "微信 OpenID"
+        }
+      },
+      "reauth_confirm": {
+        "title": "昆山水费",
+        "description": "填写你自己的昆山水费营业厅请求头 user-wxopenid 的值。",
+        "data": {
+          "openid": "微信 OpenID"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "OpenID 无效",
+      "cannot_connect": "无法读取昆山水费服务的响应",
+      "no_accounts": "该 OpenID 没有绑定水费户号"
+    },
+    "abort": {
+      "already_configured": "该 OpenID 已配置",
+      "wrong_account": "这个 OpenID 属于另一个账户",
+      "reauth_successful": "身份信息已更新"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "balance": {
+        "name": "账户余额"
+      },
+      "amount_due": {
+        "name": "当前欠费"
+      },
+      "latest_bill_usage": {
+        "name": "最近账单用水量"
+      },
+      "latest_bill_amount": {
+        "name": "最近账单金额"
+      }
+    }
+  }
+}

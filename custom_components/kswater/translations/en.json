@@ -1,0 +1,46 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Kunshan Water",
+        "description": "Enter the user-wxopenid value from your own Kunshan Water portal request.",
+        "data": {
+          "openid": "WeChat OpenID"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Kunshan Water",
+        "description": "Enter the user-wxopenid value from your own Kunshan Water portal request.",
+        "data": {
+          "openid": "WeChat OpenID"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid OpenID",
+      "cannot_connect": "The water service could not be reached or returned an unexpected response",
+      "no_accounts": "No water account is bound to this OpenID"
+    },
+    "abort": {
+      "already_configured": "This OpenID is already configured",
+      "wrong_account": "The OpenID belongs to a different account",
+      "reauth_successful": "Sign-in updated"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "balance": {
+        "name": "Balance"
+      },
+      "amount_due": {
+        "name": "Amount due"
+      },
+      "latest_bill_usage": {
+        "name": "Latest bill usage"
+      },
+      "latest_bill_amount": {
+        "name": "Latest bill amount"
+      }
+    }
+  }
+}

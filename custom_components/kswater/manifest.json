@@ -1,0 +1,10 @@
+{
+  "domain": "kswater",
+  "name": "昆山水费",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/VickChenZW/ha-kswater",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "version": "1.0.0"
+}
