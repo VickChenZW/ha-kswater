@@ -40,6 +40,9 @@
       },
       "latest_bill_amount": {
         "name": "最近账单金额"
+      },
+      "bill_history": {
+        "name": "历史账单"
       }
     }
   }

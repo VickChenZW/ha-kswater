@@ -40,6 +40,9 @@
       },
       "latest_bill_amount": {
         "name": "Latest bill amount"
+      },
+      "bill_history": {
+        "name": "Bill history"
       }
     }
   }

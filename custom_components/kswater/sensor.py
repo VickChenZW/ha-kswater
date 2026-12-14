@@ -21,6 +21,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
                 "amount_due",
                 "latest_bill_usage",
                 "latest_bill_amount",
+                "bill_history",
             )
         ]
     )
@@ -43,7 +44,9 @@ class WaterSensor(CoordinatorEntity, SensorEntity):
             name=f"昆山水费 · 尾号 {account[-4:]}",
             manufacturer="昆山自来水",
         )
-        if key == "latest_bill_usage":
+        if key == "bill_history":
+            self._attr_icon = "mdi:receipt-text-outline"
+        elif key == "latest_bill_usage":
             self._attr_device_class = SensorDeviceClass.WATER
             self._attr_native_unit_of_measurement = UnitOfVolume.CUBIC_METERS
         else:
@@ -57,6 +60,8 @@ class WaterSensor(CoordinatorEntity, SensorEntity):
             return data.balance
         if self._key == "amount_due":
             return data.amount_due
+        if self._key == "bill_history":
+            return len(data.bills)
         if not data.bills:
             return None
         bill = data.bills[0]
@@ -65,8 +70,13 @@ class WaterSensor(CoordinatorEntity, SensorEntity):
     @property
     def extra_state_attributes(self):
         data = self.coordinator.data[self._account]
-        if self._key == "latest_bill_usage":
+        if self._key == "bill_history":
             return {"bills": [bill.as_attributes() for bill in data.bills]}
+        if self._key == "latest_bill_usage":
+            return {
+                "bills": [bill.as_attributes() for bill in data.bills],
+                "reading_date": data.bills[0].reading_date if data.bills else None,
+            }
         if self._key == "latest_bill_amount" and data.bills:
             return {
                 "reading_date": data.bills[0].reading_date,

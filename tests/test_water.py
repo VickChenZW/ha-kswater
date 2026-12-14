@@ -1,9 +1,11 @@
 """Check billing behavior without sending credentials or contacting the provider."""
 
+from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest
-from custom_components.kswater.api import WaterApi, WaterApiError
+from custom_components.kswater.api import Account, Bill, WaterApi, WaterApiError
+from custom_components.kswater.sensor import async_setup_entry
 
 
 def response(status, body=None):
@@ -48,3 +50,26 @@ async def test_empty_http_response_is_a_failed_update():
     ]
     with pytest.raises(WaterApiError, match="HTTP 204"):
         await WaterApi(session, "test-openid").async_account("test-water-number")
+
+
+async def test_bill_history_is_listed_under_the_water_account_device():
+    account = "demo-water-number"
+    coordinator = SimpleNamespace(
+        accounts=(account,),
+        data={account: Account(0, 0, (Bill("2026-11-01", 7, 20.37, 20.37),))},
+    )
+    add_entities = MagicMock()
+    await async_setup_entry(
+        None, SimpleNamespace(runtime_data=coordinator), add_entities
+    )
+    entities = {
+        sensor.translation_key: sensor for sensor in add_entities.call_args.args[0]
+    }
+    history = entities["bill_history"]
+    latest = entities["latest_bill_usage"]
+    assert history.device_info["identifiers"] == latest.device_info["identifiers"]
+    assert history.native_value == 1
+    assert (
+        history.extra_state_attributes["bills"]
+        == latest.extra_state_attributes["bills"]
+    )
