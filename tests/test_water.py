@@ -4,8 +4,10 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest
+from custom_components import kswater
 from custom_components.kswater.api import Account, Bill, WaterApi, WaterApiError
 from custom_components.kswater.sensor import async_setup_entry
+from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
 
 
 def response(status, body=None):
@@ -50,6 +52,24 @@ async def test_empty_http_response_is_a_failed_update():
     ]
     with pytest.raises(WaterApiError, match="HTTP 204"):
         await WaterApi(session, "test-openid").async_account("test-water-number")
+
+
+@pytest.mark.parametrize(
+    ("status", "body", "expected_error"),
+    [
+        (200, {"AllBindingUserList": []}, ConfigEntryNotReady),
+        (401, None, ConfigEntryAuthFailed),
+    ],
+)
+async def test_setup_retries_empty_accounts_but_reauthenticates_on_rejection(
+    monkeypatch, status, body, expected_error
+):
+    session = MagicMock()
+    session.get.return_value = response(status, body)
+    monkeypatch.setattr(kswater, "async_get_clientsession", lambda hass: session)
+    entry = SimpleNamespace(data={kswater.CONF_OPENID: "test-openid"})
+    with pytest.raises(expected_error):
+        await kswater.async_setup_entry(None, entry)
 
 
 async def test_bill_history_is_listed_under_the_water_account_device():

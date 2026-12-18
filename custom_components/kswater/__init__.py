@@ -10,7 +10,7 @@ from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
-from .api import Account, WaterApi, WaterApiError, WaterAuthError, WaterNoAccountsError
+from .api import Account, WaterApi, WaterApiError, WaterAuthError
 
 DOMAIN = "kswater"
 CONF_OPENID = "openid"
@@ -49,7 +49,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     api = WaterApi(async_get_clientsession(hass), entry.data[CONF_OPENID])
     try:
         accounts = await api.async_accounts()
-    except (WaterAuthError, WaterNoAccountsError) as error:
+    except WaterAuthError as error:
         raise ConfigEntryAuthFailed(str(error)) from error
     except WaterApiError as error:
         raise ConfigEntryNotReady(str(error)) from error
